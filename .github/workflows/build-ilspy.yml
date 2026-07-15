@@ -52,6 +52,12 @@ jobs:
     - name: Install wix (locked version)
       run: dotnet tool install --global wix --version 6.0.0
 
+    # WixSharp otherwise resolves the latest UI extension at build time. Keep it
+    # aligned with the locked WiX CLI so hosted-runner updates cannot select
+    # the incompatible 7.x extension.
+    - name: Install WiX UI extension (locked version)
+      run: wix extension add --global WixToolset.UI.wixext/6.0.0
+
     - name: Get Version
       id: version
       shell: pwsh
